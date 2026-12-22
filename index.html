@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WebNotepad is a free online text editor. Write, edit, organize, and download notes instantly without registration.">
+  <meta name="theme-color" content="#1769e0">
+  <title>WebNotepad — Free Online Text Editor</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="WebNotepad home">
+      <span class="brand-icon" aria-hidden="true">▤</span>
+      <span>WebNotepad</span>
+    </a>
+    <div class="top-actions">
+      <span class="save-state" id="saveState" role="status">All changes saved</span>
+      <button class="icon-btn" id="themeToggle" type="button" title="Switch theme" aria-label="Switch theme">☾</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <nav class="menu-bar" aria-label="Main menu">
+      <div class="menu-group">
+        <button class="menu-btn" data-menu="fileMenu" type="button">File</button>
+        <button class="menu-btn" data-menu="editMenu" type="button">Edit</button>
+        <button class="menu-btn" data-menu="viewMenu" type="button">View</button>
+      </div>
+      <div class="menu-popover" id="fileMenu">
+        <button data-action="new">New document <span>Ctrl + N</span></button>
+        <button data-action="open">Open file… <span>Ctrl + O</span></button>
+        <button data-action="save">Download as… <span>Ctrl + S</span></button>
+        <button data-action="rename">Rename tab…</button>
+      </div>
+      <div class="menu-popover" id="editMenu">
+        <button data-action="undo">Undo <span>Ctrl + Z</span></button>
+        <button data-action="redo">Redo <span>Ctrl + Y</span></button>
+        <button data-action="find">Find <span>Ctrl + F</span></button>
+        <button data-action="replace">Find and replace</button>
+        <button data-action="selectAll">Select all <span>Ctrl + A</span></button>
+      </div>
+      <div class="menu-popover" id="viewMenu">
+        <button data-action="larger">Increase text size</button>
+        <button data-action="smaller">Decrease text size</button>
+        <button data-action="theme">Toggle dark mode</button>
+        <button data-action="wordWrap">Toggle word wrap</button>
+      </div>
+    </nav>
+
+    <section class="toolbar" aria-label="Editor toolbar">
+      <div class="tool-cluster">
+        <button class="tool-btn primary" data-action="new" type="button">＋ <span>New</span></button>
+        <button class="tool-btn" data-action="open" type="button">↥ <span>Open</span></button>
+        <button class="tool-btn" data-action="save" type="button">↓ <span>Download</span></button>
+      </div>
+      <div class="toolbar-divider"></div>
+      <div class="tool-cluster">
+        <button class="tool-btn" data-action="undo" type="button" title="Undo">↶ <span>Undo</span></button>
+        <button class="tool-btn" data-action="redo" type="button" title="Redo">↷ <span>Redo</span></button>
+        <button class="tool-btn" data-action="find" type="button">⌕ <span>Find</span></button>
+        <button class="tool-btn" data-action="replace" type="button">⇄ <span>Replace</span></button>
+      </div>
+      <div class="toolbar-spacer"></div>
+      <label class="font-control">Text size
+        <select id="fontSize" aria-label="Text size">
+          <option value="14">14 px</option><option value="15">15 px</option>
+          <option value="16" selected>16 px</option><option value="18">18 px</option>
+          <option value="20">20 px</option><option value="22">22 px</option>
+          <option value="24">24 px</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="tabs-row" id="tabs" role="tablist" aria-label="Open documents"></div>
+
+    <main class="workspace">
+      <div class="editor-heading">
+        <div>
+          <div class="document-title" id="documentTitle">Untitled</div>
+          <div class="document-hint">A simple space for your thoughts</div>
+        </div>
+        <button class="subtle-btn" id="renameButton" type="button">✎ Rename</button>
+      </div>
+      <textarea id="editor" spellcheck="true" aria-label="Document text" placeholder="Start typing here…"></textarea>
+      <div class="find-panel" id="findPanel" hidden>
+        <div class="find-row">
+          <input id="findInput" type="search" placeholder="Find in document" aria-label="Find text">
+          <input id="replaceInput" type="text" placeholder="Replace with" aria-label="Replacement text" hidden>
+          <button class="small-btn" id="findPrev" type="button" title="Previous match">↑</button>
+          <button class="small-btn" id="findNext" type="button" title="Next match">↓</button>
+          <button class="small-btn" id="replaceOne" type="button" hidden>Replace</button>
+          <button class="small-btn" id="replaceAll" type="button" hidden>All</button>
+          <span class="find-count" id="findCount"></span>
+          <button class="close-btn" id="closeFind" type="button" aria-label="Close find panel">×</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="statusbar">
+      <div class="status-left"><span id="wordCount">0 words</span><span id="charCount">0 characters</span></div>
+      <div class="status-right"><span id="lineCount">Ln 1, Col 1</span><span>Plain text</span><span>UTF-8</span></div>
+    </footer>
+
+    <section class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">ADVERTISEMENT</span>
+      <!-- Add your approved advertising provider's ad code in this area. -->
+      <span class="ad-placeholder">Advertisement space</span>
+    </section>
+  </div>
+
+  <input id="fileInput" type="file" accept=".txt,.text,.md,.csv,text/plain,text/markdown,text/csv" hidden>
+  <dialog id="nameDialog" class="modal">
+    <form method="dialog" id="nameForm">
+      <h2 id="nameDialogTitle">Name your document</h2>
+      <p>Choose a name for your downloaded text file.</p>
+      <label for="fileNameInput">File name</label>
+      <div class="name-input-wrap"><input id="fileNameInput" type="text" maxlength="100" value="My Notes" autocomplete="off"><span>.txt</span></div>
+      <div class="dialog-actions">
+        <button class="secondary-btn" value="cancel">Cancel</button>
+        <button class="primary-btn" id="confirmName" value="confirm">Continue</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
